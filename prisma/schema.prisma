@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL") //should change it from neon
+  directUrl = env("DIRECT_URL")
+}
+
+model Employee {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  role      Role
+  cretaedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+enum Role {
+  Intern
+  Engineer
+  Admin
+}
+
+//npx prisma migrate dev --> creates a new migration as sql file
+//npx prisma migrate dev --name change --> chnages the name and creates a new migration
